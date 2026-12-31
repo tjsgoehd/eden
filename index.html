@@ -266,11 +266,6 @@
       border-radius: 6px;
       cursor: pointer;
     }
-    .sup-card .extra-toggle {
-      background: #dcf5ec;
-      color: var(--sup-text);
-      border-color: var(--sup-border);
-    }
     .extra-box {
       margin-top: 8px;
       padding: 8px 10px;
@@ -283,7 +278,6 @@
       white-space: pre-wrap;
       display: none;
     }
-    .sup-card .extra-box { border-color: #7cc9ae; }
     .extra-box.open { display: block; }
 
     /* Tome + Speech Bubble Tag */
@@ -525,18 +519,22 @@
         <input type="hidden" id="skillCharId" />
         <input type="hidden" id="skillTargetType" value="skills" />
         <input type="hidden" id="editSkillId" />
-        <div class="form-group">
+
+        <div class="form-group" id="skillNameGroup">
           <label id="skillNameLabel">스킬명 *</label>
           <input type="text" class="form-control" id="sName" required placeholder="예: 페르세베라레" />
         </div>
+
         <div class="form-group">
-          <label>기본 효과 설명 *</label>
+          <label id="skillDescLabel">기본 효과 설명 *</label>
           <textarea class="form-control" id="sDesc" required placeholder="예: 자신에게 다음 효과 부여 ↑ 힘 100% + 속도 100% (5턴)"></textarea>
         </div>
-        <div class="form-group">
+
+        <div class="form-group" id="skillExtraGroup">
           <label>추가 효과 (선택)</label>
           <textarea class="form-control" id="sExtra" placeholder="버튼 클릭 시 펼쳐질 추가 효과를 입력하세요."></textarea>
         </div>
+
         <div class="modal-footer" style="justify-content: flex-end;">
           <button type="button" class="btn" id="cancelSkillForm">취소</button>
           <button type="submit" class="btn btn-primary" id="skillSubmitBtn">저장</button>
@@ -573,7 +571,7 @@
     let characters = [];
     let currentDetailId = null;
     let deleteCharConfirmId = null;
-    let deleteItemConfirmKey = null; // "skills:id" or "supportAbilities:id"
+    let deleteItemConfirmKey = null;
 
     function setSyncStatus(state, text) {
       syncBadge.className = "sync-badge" + (state ? " " + state : "");
@@ -646,7 +644,6 @@
       }
     }
 
-    // Dropzone 이벤트
     const dropzone = document.getElementById("imageDropzone");
     const fileInput = document.getElementById("fImageFile");
 
@@ -724,7 +721,7 @@
       const filtered = characters.filter(c => {
         if (!q) return true;
         const skillText = (c.skills || []).map(s => s.name + " " + s.desc).join(" ");
-        const supText = (c.supportAbilities || []).map(s => s.name + " " + s.desc).join(" ");
+        const supText = (c.supportAbilities || []).map(s => s.desc).join(" ");
         const full = [c.name, c.element, c.weapon, (c.traits || []).join(" "), c.tome, c.bottomTag, skillText, supText].join(" ").toLowerCase();
         return full.includes(q);
       });
@@ -758,10 +755,11 @@
       return items.map(s => {
         const key = `${type}:${s.id}`;
         const isConfirming = deleteItemConfirmKey === key;
+        const displayTitle = isSup ? "서포터 어빌리티" : s.name;
         return `
           <div class="skill-card ${isSup ? "sup-card" : ""}">
             <div class="skill-head">
-              <div class="skill-name">${escapeHtml(s.name)}</div>
+              <div class="skill-name">${escapeHtml(displayTitle)}</div>
               <div class="skill-btn-group">
                 ${isConfirming ? `
                   <button class="btn btn-sm" data-action="cancel-item">취소</button>
@@ -773,7 +771,7 @@
               </div>
             </div>
             <div class="skill-desc">${formatDesc(s.desc)}</div>
-            ${s.extra ? `
+            ${(!isSup && s.extra) ? `
               <button class="extra-toggle" data-action="toggle-extra">+ 추가효과</button>
               <div class="extra-box">${escapeHtml(s.extra)}</div>
             ` : ""}
@@ -991,18 +989,36 @@
       document.getElementById("editSkillId").value = editItemId;
 
       const isSup = type === "supportAbilities";
-      const labelWord = isSup ? "서포터 어빌리티" : "스킬";
-      document.getElementById("skillModalTitle").textContent = editItemId ? `${labelWord} 수정` : `${labelWord} 추가`;
-      document.getElementById("skillNameLabel").textContent = `${labelWord}명 *`;
+      const nameGroup = document.getElementById("skillNameGroup");
+      const nameInput = document.getElementById("sName");
+      const descLabel = document.getElementById("skillDescLabel");
+      const descInput = document.getElementById("sDesc");
+      const extraGroup = document.getElementById("skillExtraGroup");
+
+      if (isSup) {
+        document.getElementById("skillModalTitle").textContent = editItemId ? "서포터 어빌리티 수정" : "서포터 어빌리티 추가";
+        nameGroup.style.display = "none";
+        nameInput.required = false;
+        extraGroup.style.display = "none";
+        descLabel.textContent = "어빌리티 입력 *";
+        descInput.placeholder = "예: 전방에서 전투 시작 시 자신에게 투혼 50 축적 + 전성기 상태로 변화";
+      } else {
+        document.getElementById("skillModalTitle").textContent = editItemId ? "스킬 수정" : "스킬 추가";
+        nameGroup.style.display = "block";
+        nameInput.required = true;
+        extraGroup.style.display = "block";
+        descLabel.textContent = "기본 효과 설명 *";
+        descInput.placeholder = "예: 자신에게 다음 효과 부여 ↑ 힘 100% + 속도 100% (5턴)";
+      }
+
       document.getElementById("skillSubmitBtn").textContent = editItemId ? "수정 저장" : "저장";
-      document.getElementById("sName").placeholder = isSup ? "예: 어빌리티명" : "예: 페르세베라레";
 
       if (editItemId) {
         const c = characters.find(item => item.id === charId);
         const target = (c?.[type] || []).find(s => s.id === editItemId);
         if (target) {
-          document.getElementById("sName").value = target.name || "";
-          document.getElementById("sDesc").value = target.desc || "";
+          nameInput.value = target.name || "";
+          descInput.value = target.desc || "";
           document.getElementById("sExtra").value = target.extra || "";
         }
       }
@@ -1018,20 +1034,27 @@
       const charId = document.getElementById("skillCharId").value;
       const type = document.getElementById("skillTargetType").value || "skills";
       const editItemId = document.getElementById("editSkillId").value;
+      const isSup = type === "supportAbilities";
       const c = characters.find(item => item.id === charId);
       if (!c) return;
 
-      const newData = {
-        name: document.getElementById("sName").value.trim(),
-        desc: document.getElementById("sDesc").value.trim(),
-        extra: document.getElementById("sExtra").value.trim()
-      };
+      const newData = isSup
+        ? {
+            name: "서포터 어빌리티",
+            desc: document.getElementById("sDesc").value.trim(),
+            extra: ""
+          }
+        : {
+            name: document.getElementById("sName").value.trim(),
+            desc: document.getElementById("sDesc").value.trim(),
+            extra: document.getElementById("sExtra").value.trim()
+          };
 
       let list = [...(c[type] || [])];
       if (editItemId) {
         list = list.map(item => item.id === editItemId ? { ...item, ...newData } : item);
       } else {
-        list.push({ id: (type === "supportAbilities" ? "sup_" : "sk_") + Date.now(), ...newData });
+        list.push({ id: (isSup ? "sup_" : "sk_") + Date.now(), ...newData });
       }
 
       await saveCharacterToDB({ ...c, [type]: list });
