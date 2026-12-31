@@ -71,22 +71,10 @@
       border-radius: 999px;
       font-weight: 700;
     }
-    .sync-badge.ok {
-      background: var(--ok-bg);
-      border-color: #86efac;
-      color: var(--ok-text);
-    }
-    .sync-badge.err {
-      background: var(--danger-soft);
-      border-color: #fda4af;
-      color: var(--danger);
-    }
+    .sync-badge.ok { background: var(--ok-bg); border-color: #86efac; color: var(--ok-text); }
+    .sync-badge.err { background: var(--danger-soft); border-color: #fda4af; color: var(--danger); }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -99,26 +87,14 @@
       transition: all 0.15s ease;
     }
     .btn:hover { background: var(--surface-soft); border-color: var(--accent-border); }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-primary:hover { background: #5b4bd8; }
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #fda4af;
-    }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fda4af; }
     .btn-danger:hover { background: #fecdd3; }
     .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 
     /* Search */
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 20px; }
     .search-input {
       flex: 1;
       padding: 10px 14px;
@@ -162,7 +138,6 @@
       overflow: hidden;
       color: var(--text-sub);
       font-size: 12px;
-      position: relative;
     }
     .char-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .char-info { padding: 10px 12px; }
@@ -195,7 +170,7 @@
     .modal {
       background: var(--surface);
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 92vh;
       overflow-y: auto;
       border-radius: 20px;
@@ -222,12 +197,7 @@
     .close-btn:hover { background: var(--surface-soft); color: var(--text); }
 
     /* Top Profile */
-    .profile-top {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      margin-bottom: 20px;
-    }
+    .profile-top { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
     .profile-img-box {
       width: 112px;
       height: 112px;
@@ -246,24 +216,9 @@
     }
     .profile-img-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    .profile-right {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .aw-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 4px;
-    }
+    .profile-right { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .aw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .section-label { font-size: 11px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
     .aw-val { font-size: 13px; font-weight: 700; color: var(--text); }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; }
     .badge {
@@ -277,12 +232,7 @@
 
     /* Skills */
     .section-block { margin-bottom: 18px; }
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
     .skill-list { display: flex; flex-direction: column; gap: 10px; }
     .skill-card {
       background: var(--surface-soft);
@@ -290,13 +240,7 @@
       border-radius: 12px;
       padding: 12px;
     }
-    .skill-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
+    .skill-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     .skill-name { font-size: 14px; font-weight: 700; color: var(--accent-text); }
     .skill-desc { font-size: 13px; line-height: 1.5; color: var(--text); white-space: pre-wrap; }
     .turn-highlight { color: #2563eb; font-weight: 700; }
@@ -352,19 +296,59 @@
     .confirm-group { display: inline-flex; align-items: center; gap: 6px; }
 
     /* Forms */
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 5px; }
     .form-control {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 13px;
       font-family: inherit;
       color: var(--text);
+      background: #fff;
+      outline: none;
     }
+    .form-control:focus { border-color: var(--accent); }
     textarea.form-control { min-height: 68px; resize: vertical; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Image Dropzone */
+    .dropzone {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 2px dashed var(--accent-border);
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .dropzone.dragover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .dz-preview {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-sub);
+      text-align: center;
+    }
+    .dz-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .dz-info { flex: 1; min-width: 0; }
+    .dz-title { font-size: 13px; font-weight: 700; color: var(--accent-text); margin-bottom: 4px; }
+    .dz-sub { font-size: 11px; color: var(--text-sub); line-height: 1.4; }
+    .dz-actions { display: flex; gap: 6px; margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -404,30 +388,65 @@
       </div>
       <form id="charForm">
         <input type="hidden" id="editCharId" />
-        <div class="form-row">
-          <div class="form-group">
-            <label>캐릭터명 *</label>
-            <input type="text" class="form-control" id="fName" required placeholder="예: 마츠리카 (AS)" />
+        <input type="hidden" id="fImageData" />
+
+        <div class="form-group">
+          <label>캐릭터 이미지 (클릭 / 드래그앤드롭 / Ctrl+V 붙여넣기 → 1:1 자동 크롭)</label>
+          <div class="dropzone" id="imageDropzone" tabindex="0">
+            <div class="dz-preview" id="dzPreview">미리보기</div>
+            <div class="dz-info">
+              <div class="dz-title">이미지를 놓거나 클릭해 첨부</div>
+              <div class="dz-sub">어떤 비율의 이미지든 중앙 1:1 규격으로 자동 자르기·최적화됩니다.<br>캡처한 상태에서 <strong>Ctrl + V</strong>로 바로 붙여넣을 수 있습니다.</div>
+              <div class="dz-actions">
+                <button type="button" class="btn btn-sm" id="btnPickImage">파일 선택</button>
+                <button type="button" class="btn btn-sm btn-danger" id="btnClearImage" style="display:none;">이미지 제거</button>
+              </div>
+            </div>
           </div>
-          <div class="form-group">
-            <label>이미지 URL (선택)</label>
-            <input type="text" class="form-control" id="fImage" placeholder="https://..." />
-          </div>
+          <input type="file" id="fImageFile" accept="image/*" style="display:none" />
         </div>
+
+        <div class="form-group">
+          <label>캐릭터명 *</label>
+          <input type="text" class="form-control" id="fName" required placeholder="예: 마츠리카 (AS)" />
+        </div>
+
         <div class="form-row">
           <div class="form-group">
             <label>속성</label>
-            <input type="text" class="form-control" id="fElement" placeholder="예: ❄️ 물" />
+            <select class="form-control" id="fElement">
+              <option value="">속성 선택...</option>
+              <option value="🔥 불">🔥 불 (Fire)</option>
+              <option value="💧 물">💧 물 (Water)</option>
+              <option value="🪨 땅">🪨 땅 (Earth)</option>
+              <option value="🌪️ 바람">🌪️ 바람 (Wind)</option>
+              <option value="⚡ 번개">⚡ 번개 (Thunder)</option>
+              <option value="🌑 음">🌑 음 (Shade)</option>
+              <option value="💎 결정">💎 결정 (Crystal)</option>
+              <option value="⚪ 무">⚪ 무 (None)</option>
+            </select>
           </div>
           <div class="form-group">
             <label>무기</label>
-            <input type="text" class="form-control" id="fWeapon" placeholder="예: 🪓 도끼" />
+            <select class="form-control" id="fWeapon">
+              <option value="">무기 선택...</option>
+              <option value="🪄 지팡이">🪄 지팡이 (Staff)</option>
+              <option value="⚔️ 검">⚔️ 검 (Sword)</option>
+              <option value="🗡️ 도">🗡️ 도 (Katana)</option>
+              <option value="🪓 도끼">🪓 도끼 (Axe)</option>
+              <option value="🔱 창">🔱 창 (Lance)</option>
+              <option value="🏹 활">🏹 활 (Bow)</option>
+              <option value="🥊 권갑">🥊 권갑 (Fist)</option>
+              <option value="🔨 망치">🔨 망치 (Hammer)</option>
+            </select>
           </div>
         </div>
+
         <div class="form-group">
           <label>특성 (쉼표로 구분)</label>
           <input type="text" class="form-control" id="fTraits" placeholder="단것 애호가, 마수, 도끼, 낮잠" />
         </div>
+
         <div class="form-row">
           <div class="form-group">
             <label>기억의 서</label>
@@ -438,6 +457,7 @@
             <input type="text" class="form-control" id="fBottomTag" placeholder="예: 이절" />
           </div>
         </div>
+
         <div class="modal-footer" style="justify-content: flex-end;">
           <button type="button" class="btn" id="cancelCharForm">취소</button>
           <button type="submit" class="btn btn-primary">저장</button>
@@ -521,6 +541,107 @@
     function formatDesc(str) {
       return escapeHtml(str).replace(/(\(\d+턴\))/g, '<span class="turn-highlight">$1</span>');
     }
+
+    // 1:1 정사각형 자동 크롭 + 256x256 압축 (Firestore 용량 최적화)
+    function processImageFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) return reject("이미지 파일이 아닙니다.");
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const size = 256;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+
+            ctx.fillStyle = "#f5f3fc";
+            ctx.fillRect(0, 0, size, size);
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+            const dataUrl = canvas.toDataURL("image/webp", 0.85);
+            resolve(dataUrl);
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setPreviewImage(dataUrl) {
+      document.getElementById("fImageData").value = dataUrl || "";
+      const preview = document.getElementById("dzPreview");
+      const clearBtn = document.getElementById("btnClearImage");
+      if (dataUrl) {
+        preview.innerHTML = `<img src="${dataUrl}" alt="preview" />`;
+        clearBtn.style.display = "inline-block";
+      } else {
+        preview.textContent = "미리보기";
+        clearBtn.style.display = "none";
+      }
+    }
+
+    async function handleImageInput(file) {
+      try {
+        const cropped = await processImageFile(file);
+        setPreviewImage(cropped);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // Dropzone 이벤트
+    const dropzone = document.getElementById("imageDropzone");
+    const fileInput = document.getElementById("fImageFile");
+
+    document.getElementById("btnPickImage").addEventListener("click", (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+    document.getElementById("btnClearImage").addEventListener("click", (e) => {
+      e.stopPropagation();
+      setPreviewImage("");
+      fileInput.value = "";
+    });
+    dropzone.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files[0]) handleImageInput(e.target.files[0]);
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      if (file) handleImageInput(file);
+    });
+
+    // 클립보드 붙여넣기 (모달이 열려 있을 때 언제든 Ctrl+V 지원)
+    document.addEventListener("paste", (e) => {
+      if (!document.getElementById("formModal").classList.contains("open")) return;
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) {
+            handleImageInput(file);
+            e.preventDefault();
+            break;
+          }
+        }
+      }
+    });
 
     // 실시간 Firestore 동기화
     onSnapshot(charsCol, (snapshot) => {
@@ -637,7 +758,7 @@
               return `
                 <div class="skill-card">
                   <div class="skill-head">
-                    <div class="skill-name">❄️ ${escapeHtml(s.name)}</div>
+                    <div class="skill-name">${escapeHtml(s.name)}</div>
                     ${isConfirmingSkill ? `
                       <div class="confirm-group">
                         <button class="btn btn-sm" data-action="cancel-skill">취소</button>
@@ -738,6 +859,7 @@
       document.getElementById("formModalTitle").textContent = "캐릭터 추가";
       document.getElementById("charForm").reset();
       document.getElementById("editCharId").value = "";
+      setPreviewImage("");
       document.getElementById("formModal").classList.add("open");
     }
 
@@ -748,7 +870,7 @@
       document.getElementById("formModalTitle").textContent = "캐릭터 정보 수정";
       document.getElementById("editCharId").value = c.id;
       document.getElementById("fName").value = c.name || "";
-      document.getElementById("fImage").value = c.image || "";
+      setPreviewImage(c.image || "");
       document.getElementById("fElement").value = c.element || "";
       document.getElementById("fWeapon").value = c.weapon || "";
       document.getElementById("fTraits").value = (c.traits || []).join(", ");
@@ -767,9 +889,9 @@
       const traits = document.getElementById("fTraits").value.split(",").map(t => t.trim()).filter(Boolean);
       const base = {
         name: document.getElementById("fName").value.trim(),
-        image: document.getElementById("fImage").value.trim(),
-        element: document.getElementById("fElement").value.trim(),
-        weapon: document.getElementById("fWeapon").value.trim(),
+        image: document.getElementById("fImageData").value,
+        element: document.getElementById("fElement").value,
+        weapon: document.getElementById("fWeapon").value,
         traits,
         tome: document.getElementById("fTome").value.trim(),
         bottomTag: document.getElementById("fBottomTag").value.trim()
