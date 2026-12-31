@@ -190,4 +190,661 @@
       padding: 16px;
       z-index: 100;
       overflow-y: auto;
-    
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(31, 28, 46, 0.25);
+      border: 1px solid var(--border);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-title { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      color: var(--text-sub);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .close-btn:hover { background: var(--surface-soft); color: var(--text); }
+
+    /* Top Profile */
+    .profile-top {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .profile-img-box {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      font-size: 12px;
+      text-align: center;
+      padding: 4px;
+    }
+    .profile-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .profile-right {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .aw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+    .aw-val { font-size: 13px; font-weight: 700; color: var(--text); }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge {
+      background: var(--badge-bg);
+      color: var(--accent-text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Skills */
+    .section-block { margin-bottom: 18px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .skill-list { display: flex; flex-direction: column; gap: 10px; }
+    .skill-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .skill-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .skill-name { font-size: 14px; font-weight: 700; color: var(--accent-text); }
+    .skill-desc { font-size: 13px; line-height: 1.5; color: var(--text); white-space: pre-wrap; }
+    .turn-highlight { color: #2563eb; font-weight: 700; }
+    .extra-toggle {
+      margin-top: 8px;
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--accent-text);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .extra-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px dashed var(--accent-border);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text);
+      white-space: pre-wrap;
+      display: none;
+    }
+    .extra-box.open { display: block; }
+
+    /* Tome & Bottom Note */
+    .tome-row { font-size: 14px; font-weight: 700; padding: 4px 0; }
+    .amber-box {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Footer Actions */
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .confirm-group { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Forms */
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
+    .form-control {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+    }
+    textarea.form-control { min-height: 68px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <span>AE Check</span>
+        <span class="brand-badge">어나더에덴 DB</span>
+        <span class="sync-badge" id="syncBadge">⏳ DB 연결 중...</span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnAddChar">+ 캐릭터 추가</button>
+        <button class="btn" id="btnExport">내보내기 (JSON)</button>
+        <button class="btn" id="btnImport">가져오기</button>
+        <input type="file" id="fileImport" accept=".json" style="display:none" />
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" class="search-input" id="searchInput" placeholder="캐릭터 이름, 속성, 무기, 특성, 스킬명으로 검색..." />
+    </div>
+
+    <div class="grid" id="charGrid"></div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal" id="detailModalContent"></div>
+  </div>
+
+  <!-- Add/Edit Character Modal -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="formModalTitle">캐릭터 추가</div>
+        <button class="close-btn" id="closeFormModal">✕</button>
+      </div>
+      <form id="charForm">
+        <input type="hidden" id="editCharId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>캐릭터명 *</label>
+            <input type="text" class="form-control" id="fName" required placeholder="예: 마츠리카 (AS)" />
+          </div>
+          <div class="form-group">
+            <label>이미지 URL (선택)</label>
+            <input type="text" class="form-control" id="fImage" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>속성</label>
+            <input type="text" class="form-control" id="fElement" placeholder="예: ❄️ 물" />
+          </div>
+          <div class="form-group">
+            <label>무기</label>
+            <input type="text" class="form-control" id="fWeapon" placeholder="예: 🪓 도끼" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>특성 (쉼표로 구분)</label>
+          <input type="text" class="form-control" id="fTraits" placeholder="단것 애호가, 마수, 도끼, 낮잠" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>기억의 서</label>
+            <input type="text" class="form-control" id="fTome" placeholder="예: 사리엘" />
+          </div>
+          <div class="form-group">
+            <label>하단 강조 태그 (예: 이절 / 던전명)</label>
+            <input type="text" class="form-control" id="fBottomTag" placeholder="예: 이절" />
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content: flex-end;">
+          <button type="button" class="btn" id="cancelCharForm">취소</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Skill Modal -->
+  <div class="modal-backdrop" id="skillModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">스킬 추가</div>
+        <button class="close-btn" id="closeSkillModal">✕</button>
+      </div>
+      <form id="skillForm">
+        <input type="hidden" id="skillCharId" />
+        <div class="form-group">
+          <label>스킬명 *</label>
+          <input type="text" class="form-control" id="sName" required placeholder="예: 페르세베라레" />
+        </div>
+        <div class="form-group">
+          <label>기본 효과 설명 *</label>
+          <textarea class="form-control" id="sDesc" required placeholder="예: 자신에게 다음 효과 부여 ↑ 힘 100% + 속도 100% (5턴)"></textarea>
+        </div>
+        <div class="form-group">
+          <label>추가 효과 (선택)</label>
+          <textarea class="form-control" id="sExtra" placeholder="버튼 클릭 시 펼쳐질 추가 효과를 입력하세요."></textarea>
+        </div>
+        <div class="modal-footer" style="justify-content: flex-end;">
+          <button type="button" class="btn" id="cancelSkillForm">취소</button>
+          <button type="submit" class="btn btn-primary">스킬 저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDLEqY0cnd_mY93JcltCrMV39IrpR_WnkQ",
+      authDomain: "another-eden-1b08c.firebaseapp.com",
+      projectId: "another-eden-1b08c",
+      storageBucket: "another-eden-1b08c.firebasestorage.app",
+      messagingSenderId: "1065899439080",
+      appId: "1:1065899439080:web:44f27cdd731423b8ecaa5d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const charsCol = collection(db, "ae_characters");
+
+    const syncBadge = document.getElementById("syncBadge");
+    let characters = [];
+    let currentDetailId = null;
+    let deleteCharConfirmId = null;
+    let deleteSkillConfirmId = null;
+
+    function setSyncStatus(state, text) {
+      syncBadge.className = "sync-badge" + (state ? " " + state : "");
+      syncBadge.textContent = text;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDesc(str) {
+      return escapeHtml(str).replace(/(\(\d+턴\))/g, '<span class="turn-highlight">$1</span>');
+    }
+
+    // 실시간 Firestore 동기화
+    onSnapshot(charsCol, (snapshot) => {
+      characters = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      characters.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      setSyncStatus("ok", "🟢 Firebase 실시간 동기화 중");
+      renderGrid();
+
+      if (currentDetailId && document.getElementById("detailModal").classList.contains("open")) {
+        const updated = characters.find(c => c.id === currentDetailId);
+        if (updated) renderDetailModal(updated);
+      }
+    }, (error) => {
+      console.error("Firestore 오류:", error);
+      setSyncStatus("err", "🔴 DB 연결 오류 (규칙 확인)");
+    });
+
+    async function saveCharacterToDB(charObj) {
+      const id = charObj.id;
+      const payload = { ...charObj, updatedAt: Date.now() };
+      delete payload.id;
+      await setDoc(doc(db, "ae_characters", id), payload);
+    }
+
+    async function deleteCharacterFromDB(id) {
+      await deleteDoc(doc(db, "ae_characters", id));
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("charGrid");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = characters.filter(c => {
+        if (!q) return true;
+        const skillText = (c.skills || []).map(s => s.name + " " + s.desc).join(" ");
+        const full = [c.name, c.element, c.weapon, (c.traits || []).join(" "), c.tome, skillText].join(" ").toLowerCase();
+        return full.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">등록된 캐릭터가 없습니다.<br>상단의 <strong>+ 캐릭터 추가</strong> 버튼을 눌러 DB에 등록해 보세요.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => `
+        <div class="char-card" data-id="${escapeHtml(c.id)}">
+          <div class="char-thumb">
+            ${c.image ? `<img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" />` : `<span>이미지 없음</span>`}
+          </div>
+          <div class="char-info">
+            <div class="char-name">${escapeHtml(c.name)}</div>
+            <div class="char-meta">${escapeHtml(c.element || "-")} · ${escapeHtml(c.weapon || "-")}</div>
+          </div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".char-card").forEach(card => {
+        card.addEventListener("click", () => openDetail(card.dataset.id));
+      });
+    }
+
+    function openDetail(id) {
+      const c = characters.find(item => item.id === id);
+      if (!c) return;
+      currentDetailId = id;
+      deleteCharConfirmId = null;
+      deleteSkillConfirmId = null;
+      renderDetailModal(c);
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function renderDetailModal(c) {
+      const container = document.getElementById("detailModalContent");
+      const isConfirmingChar = deleteCharConfirmId === c.id;
+
+      container.innerHTML = `
+        <div class="modal-header">
+          <div class="modal-title">${escapeHtml(c.name)} <span>🌀</span></div>
+          <button class="close-btn" id="btnCloseDetail">✕</button>
+        </div>
+
+        <div class="profile-top">
+          <div class="profile-img-box">
+            ${c.image ? `<img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" />` : `<span>${escapeHtml(c.name)}<br>이미지</span>`}
+          </div>
+          <div class="profile-right">
+            <div class="aw-grid">
+              <div>
+                <div class="section-label">속성</div>
+                <div class="aw-val">${escapeHtml(c.element || "-")}</div>
+              </div>
+              <div>
+                <div class="section-label">무기</div>
+                <div class="aw-val">${escapeHtml(c.weapon || "-")}</div>
+              </div>
+            </div>
+            <div>
+              <div class="section-label">특성</div>
+              <div class="badges">
+                ${(c.traits || []).map(t => `<span class="badge">${escapeHtml(t)}</span>`).join("") || `<span class="char-meta">없음</span>`}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-header">
+            <div class="section-label" style="margin:0; font-size:12px;">주요 스킬</div>
+            <button class="btn btn-sm" id="btnOpenAddSkill">+ 스킬 추가</button>
+          </div>
+          <div class="skill-list">
+            ${(c.skills || []).length === 0 ? `<div class="char-meta">등록된 스킬이 없습니다.</div>` : (c.skills || []).map(s => {
+              const isConfirmingSkill = deleteSkillConfirmId === s.id;
+              return `
+                <div class="skill-card">
+                  <div class="skill-head">
+                    <div class="skill-name">❄️ ${escapeHtml(s.name)}</div>
+                    ${isConfirmingSkill ? `
+                      <div class="confirm-group">
+                        <button class="btn btn-sm" data-action="cancel-skill">취소</button>
+                        <button class="btn btn-sm btn-danger" data-action="confirm-skill" data-skill-id="${escapeHtml(s.id)}">삭제 확인</button>
+                      </div>
+                    ` : `
+                      <button class="btn btn-sm" data-action="ask-skill" data-skill-id="${escapeHtml(s.id)}">삭제</button>
+                    `}
+                  </div>
+                  <div class="skill-desc">${formatDesc(s.desc)}</div>
+                  ${s.extra ? `
+                    <button class="extra-toggle" data-action="toggle-extra">+ 추가효과</button>
+                    <div class="extra-box">${escapeHtml(s.extra)}</div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        ${c.tome ? `
+          <div class="section-block">
+            <div class="section-label">📖 기억의 서</div>
+            <div class="tome-row">💎 ${escapeHtml(c.tome)}</div>
+          </div>
+        ` : ""}
+
+        ${c.bottomTag ? `
+          <div class="amber-box">${escapeHtml(c.bottomTag)}</div>
+        ` : ""}
+
+        <div class="modal-footer">
+          ${isConfirmingChar ? `
+            <div class="confirm-group">
+              <button class="btn btn-sm" id="btnCancelCharDel">취소</button>
+              <button class="btn btn-sm btn-danger" id="btnConfirmCharDel">삭제 확인</button>
+            </div>
+          ` : `
+            <button class="btn btn-sm btn-danger" id="btnAskCharDel">캐릭터 삭제</button>
+          `}
+          <button class="btn btn-sm" id="btnEditChar">정보 수정</button>
+        </div>
+      `;
+
+      document.getElementById("btnCloseDetail").addEventListener("click", closeDetail);
+      document.getElementById("btnOpenAddSkill").addEventListener("click", () => openSkillModal(c.id));
+      document.getElementById("btnEditChar").addEventListener("click", () => openEditChar(c.id));
+
+      const btnAsk = document.getElementById("btnAskCharDel");
+      if (btnAsk) btnAsk.addEventListener("click", () => { deleteCharConfirmId = c.id; renderDetailModal(c); });
+      const btnCancel = document.getElementById("btnCancelCharDel");
+      if (btnCancel) btnCancel.addEventListener("click", () => { deleteCharConfirmId = null; renderDetailModal(c); });
+      const btnConfirm = document.getElementById("btnConfirmCharDel");
+      if (btnConfirm) btnConfirm.addEventListener("click", async () => {
+        await deleteCharacterFromDB(c.id);
+        closeDetail();
+      });
+
+      container.querySelectorAll("[data-action='toggle-extra']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const box = btn.nextElementSibling;
+          const open = box.classList.toggle("open");
+          btn.textContent = open ? "- 추가효과 접기" : "+ 추가효과";
+        });
+      });
+
+      container.querySelectorAll("[data-action='ask-skill']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          deleteSkillConfirmId = btn.dataset.skillId;
+          renderDetailModal(c);
+        });
+      });
+
+      container.querySelectorAll("[data-action='cancel-skill']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          deleteSkillConfirmId = null;
+          renderDetailModal(c);
+        });
+      });
+
+      container.querySelectorAll("[data-action='confirm-skill']").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const sid = btn.dataset.skillId;
+          const updated = { ...c, skills: (c.skills || []).filter(s => s.id !== sid) };
+          deleteSkillConfirmId = null;
+          await saveCharacterToDB(updated);
+        });
+      });
+    }
+
+    function closeDetail() {
+      currentDetailId = null;
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    // Character Add/Edit
+    function openAddChar() {
+      document.getElementById("formModalTitle").textContent = "캐릭터 추가";
+      document.getElementById("charForm").reset();
+      document.getElementById("editCharId").value = "";
+      document.getElementById("formModal").classList.add("open");
+    }
+
+    function openEditChar(id) {
+      const c = characters.find(item => item.id === id);
+      if (!c) return;
+      closeDetail();
+      document.getElementById("formModalTitle").textContent = "캐릭터 정보 수정";
+      document.getElementById("editCharId").value = c.id;
+      document.getElementById("fName").value = c.name || "";
+      document.getElementById("fImage").value = c.image || "";
+      document.getElementById("fElement").value = c.element || "";
+      document.getElementById("fWeapon").value = c.weapon || "";
+      document.getElementById("fTraits").value = (c.traits || []).join(", ");
+      document.getElementById("fTome").value = c.tome || "";
+      document.getElementById("fBottomTag").value = c.bottomTag || "";
+      document.getElementById("formModal").classList.add("open");
+    }
+
+    document.getElementById("btnAddChar").addEventListener("click", openAddChar);
+    document.getElementById("closeFormModal").addEventListener("click", () => document.getElementById("formModal").classList.remove("open"));
+    document.getElementById("cancelCharForm").addEventListener("click", () => document.getElementById("formModal").classList.remove("open"));
+
+    document.getElementById("charForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const existingId = document.getElementById("editCharId").value;
+      const traits = document.getElementById("fTraits").value.split(",").map(t => t.trim()).filter(Boolean);
+      const base = {
+        name: document.getElementById("fName").value.trim(),
+        image: document.getElementById("fImage").value.trim(),
+        element: document.getElementById("fElement").value.trim(),
+        weapon: document.getElementById("fWeapon").value.trim(),
+        traits,
+        tome: document.getElementById("fTome").value.trim(),
+        bottomTag: document.getElementById("fBottomTag").value.trim()
+      };
+
+      if (existingId) {
+        const old = characters.find(c => c.id === existingId) || {};
+        await saveCharacterToDB({ ...old, ...base, id: existingId });
+      } else {
+        await saveCharacterToDB({ id: "char_" + Date.now(), ...base, skills: [] });
+      }
+      document.getElementById("formModal").classList.remove("open");
+    });
+
+    // Skill Add
+    function openSkillModal(charId) {
+      document.getElementById("skillForm").reset();
+      document.getElementById("skillCharId").value = charId;
+      document.getElementById("skillModal").classList.add("open");
+    }
+    document.getElementById("closeSkillModal").addEventListener("click", () => document.getElementById("skillModal").classList.remove("open"));
+    document.getElementById("cancelSkillForm").addEventListener("click", () => document.getElementById("skillModal").classList.remove("open"));
+
+    document.getElementById("skillForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const charId = document.getElementById("skillCharId").value;
+      const c = characters.find(item => item.id === charId);
+      if (!c) return;
+      const skills = [...(c.skills || []), {
+        id: "sk_" + Date.now(),
+        name: document.getElementById("sName").value.trim(),
+        desc: document.getElementById("sDesc").value.trim(),
+        extra: document.getElementById("sExtra").value.trim()
+      }];
+      await saveCharacterToDB({ ...c, skills });
+      document.getElementById("skillModal").classList.remove("open");
+    });
+
+    // Export / Import JSON
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(characters, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ae_check_firebase_backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnImport").addEventListener("click", () => {
+      document.getElementById("fileImport").click();
+    });
+
+    document.getElementById("fileImport").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed)) {
+            for (const item of parsed) {
+              const id = item.id || ("char_" + Date.now() + "_" + Math.floor(Math.random() * 1000));
+              await saveCharacterToDB({ ...item, id });
+            }
+          }
+        } catch (err) {
+          console.error("JSON 가져오기 오류:", err);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderGrid);
+  </script>
+</body>
+</html>
